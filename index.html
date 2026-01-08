@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>𝙕 𝟳 𝙁 ✹ 𝙑𝙍𝙀𝙉𝙏</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f0f0f;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.box {
+    background: #111;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 0 20px #00ffff55;
+}
+h1 { color: #00ffff; }
+input {
+    width: 90%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 10px;
+}
+button {
+    width: 95%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #00ffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+#result {
+    margin-top: 15px;
+    text-align: left;
+    font-size: 14px;
+    color: #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>𝙕 𝟳 𝙁 ✹ 𝙑𝙍𝙀𝙉𝙏</h1>
+
+    <input type="text" id="uid" placeholder="أدخل ID اللاعب">
+    <button onclick="getPlayer()">جلب المعلومات</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function getPlayer() {
+    const uid = document.getElementById("uid").value;
+    const result = document.getElementById("result");
+
+    if (!uid) {
+        result.innerHTML = "❌ أدخل ID صحيح";
+        return;
+    }
+
+    result.innerHTML = "⏳ جاري جلب البيانات...";
+
+    fetch(`http://217.154.114.227:10543/get?uid=${uid}`)
+    .then(response => response.json())
+    .then(data => {
+        result.innerHTML = `
+        🆔 ID: ${data.uid}<br>
+        👤 الاسم: ${data.nickname}<br>
+        🎮 المستوى: ${data.level}<br>
+        🏆 الرانك: ${data.rank}
+        `;
+    })
+    .catch(error => {
+        result.innerHTML = "❌ فشل جلب البيانات";
+    });
+}
+</script><script>
+function getPlayer() {
+    const uid = document.getElementById("uid").value;
+    const result = document.getElementById("result");
+
+    if (!uid) {
+        result.innerHTML = "❌ أدخل ID صحيح";
+        return;
+    }
+
+    result.innerHTML = "⏳ جاري جلب البيانات...";
+
+    fetch(`http://217.154.114.227:10543/get?uid=${uid}`)
+    .then(res => res.text())   // ⬅️ مهم
+    .then(data => {
+        result.innerHTML = `<pre>${data}</pre>`;
+    })
+    .catch(err => {
+        result.innerHTML = "❌ فشل الاتصال بالـ API";
+    });
+}
+</script>
+
+</body>
+</html>
